@@ -99,7 +99,7 @@ jobs:
 
       - name: Trivy image scan
         # Fail the job on HIGH or CRITICAL, regardless of fix status.
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: migration-validator:ci
           format: sarif
@@ -118,7 +118,7 @@ jobs:
 
       - name: Trivy filesystem scan (secrets + misconfig)
         if: always()
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           format: sarif
